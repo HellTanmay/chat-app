@@ -1,0 +1,21 @@
+{
+  "name": "chat-app",
+  "private": true,
+  "workspaces": [
+    "Server",
+    "chat-application"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w Server\" \"npm run dev -w chat-application\"",
+    "build": "npm run build -w chat-application",
+    "test": "node --test Server/test.js",
+    "start": "node Server/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3"
+  }
+}
